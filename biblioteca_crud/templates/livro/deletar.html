@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block conteudo %}
+<h2>Excluir Livro</h2>
+<p>Tem certeza que deseja excluir o livro "{{ livro.titulo }}"?</p>
+<form method="post">
+    <input type="submit" value="Confirmar">
+</form>
+<a href="{{ url_for('livro.listar') }}">Cancelar</a>
+{% endblock %}

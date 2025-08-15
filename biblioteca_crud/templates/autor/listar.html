@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block conteudo %}
+<h2>Autores</h2>
+<a href="{{ url_for('autor.criar') }}">Novo Autor</a>
+<table border="1">
+    <tr>
+        <th>ID</th><th>Nome</th><th>Nacionalidade</th><th>Nascimento</th><th>Ações</th>
+    </tr>
+    {% for autor in autores %}
+    <tr>
+        <td>{{ autor.id }}</td>
+        <td>{{ autor.nome }}</td>
+        <td>{{ autor.nacionalidade }}</td>
+        <td>{{ autor.nascimento }}</td>
+        <td>
+            <a href="{{ url_for('autor.editar', id=autor.id) }}">Editar</a> |
+            <a href="{{ url_for('autor.deletar', id=autor.id) }}">Excluir</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

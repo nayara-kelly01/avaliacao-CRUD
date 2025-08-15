@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block conteudo %}
+<h2>Livros</h2>
+<a href="{{ url_for('livro.criar') }}">Novo Livro</a>
+<table border="1">
+    <tr>
+        <th>ID</th><th>Título</th><th>Ano</th><th>Gênero</th><th>Autor</th><th>Ações</th>
+    </tr>
+    {% for livro in livros %}
+    <tr>
+        <td>{{ livro.id }}</td>
+        <td>{{ livro.titulo }}</td>
+        <td>{{ livro.ano }}</td>
+        <td>{{ livro.genero }}</td>
+        <td>{{ livro.autor.nome }}</td>
+        <td>
+            <a href="{{ url_for('livro.editar', id=livro.id) }}">Editar</a> |
+            <a href="{{ url_for('livro.deletar', id=livro.id) }}">Excluir</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
